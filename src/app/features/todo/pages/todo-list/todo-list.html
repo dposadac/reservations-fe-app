@@ -1,0 +1,51 @@
+<section class="todo-page">
+  <app-page-header
+    title="Lista de TODOs"
+    subtitle="Línea base: feature + pages + components + shared (PrimeNG) + ApiService" />
+
+  <app-todo-form (submitTodo)="addTodo($event)" />
+
+  @if (error(); as message) {
+    <p class="todo-page__error" role="alert">{{ message }}</p>
+  }
+
+  <p-table
+    [value]="todos()"
+    [loading]="loading()"
+    dataKey="id"
+    styleClass="p-datatable-sm"
+    [tableStyle]="{ 'min-width': '30rem' }">
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 5rem">Hecho</th>
+        <th>Título</th>
+        <th style="width: 6rem">Acciones</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-todo>
+      <tr>
+        <td>
+          <p-checkbox
+            [binary]="true"
+            [ngModel]="todo.completed"
+            (onChange)="toggleCompleted(todo)" />
+        </td>
+        <td [class.todo-page__done]="todo.completed">{{ todo.title }}</td>
+        <td>
+          <p-button
+            icon="pi pi-trash"
+            severity="danger"
+            [text]="true"
+            [rounded]="true"
+            ariaLabel="Eliminar"
+            (onClick)="removeTodo(todo)" />
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="3">No hay TODOs para mostrar.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</section>

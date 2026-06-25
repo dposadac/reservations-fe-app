@@ -1,0 +1,15 @@
+.todo-page {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+
+  &__error {
+    color: var(--p-red-500, #ef4444);
+    margin-bottom: 1rem;
+  }
+
+  &__done {
+    text-decoration: line-through;
+    color: var(--p-text-muted-color, #6b7280);
+  }
+}
