@@ -41,6 +41,13 @@ export class ApiService {
     return httpParams;
   }
 
+  /** GET de un recurso simple (sin id), p. ej. un endpoint agregado/maestro. */
+  get<T>(resource: string, params?: QueryParams): Observable<T> {
+    return this.http.get<T>(this.buildUrl(resource), {
+      params: this.buildParams(params),
+    });
+  }
+
   /** GET de una colección. */
   getAll<T>(resource: string, params?: QueryParams): Observable<T[]> {
     return this.http.get<T[]>(this.buildUrl(resource), {

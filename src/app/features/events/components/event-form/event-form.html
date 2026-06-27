@@ -1,0 +1,126 @@
+<form class="event-form" (ngSubmit)="onSubmit()">
+  <div class="event-form__field event-form__field--full">
+    <label for="title">Título</label>
+    <input
+      id="title"
+      pInputText
+      type="text"
+      name="title"
+      placeholder="Nombre del evento"
+      [(ngModel)]="title"
+      [disabled]="disabled()"
+    />
+  </div>
+
+  <div class="event-form__field">
+    <label for="venue">Venue</label>
+    <p-select
+      inputId="venue"
+      [options]="venueOptions()"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Seleccione una sede"
+      [ngModel]="venue()"
+      (ngModelChange)="venue.set($event)"
+      name="venue"
+      [disabled]="disabled()"
+    />
+  </div>
+
+  <div class="event-form__field">
+    <label for="maxCapacity">Capacidad máxima</label>
+    <p-inputnumber
+      inputId="maxCapacity"
+      [min]="0"
+      placeholder="0"
+      [ngModel]="maxCapacity()"
+      (ngModelChange)="maxCapacity.set($event)"
+      name="maxCapacity"
+      [disabled]="disabled()"
+    />
+  </div>
+
+  <div class="event-form__field">
+    <label for="startDate">Fecha y hora inicio</label>
+    <p-datepicker
+      inputId="startDate"
+      [showTime]="true"
+      [showSeconds]="true"
+      dateFormat="yy/mm/dd"
+      placeholder="yyyy/mm/dd HH:MM:SS"
+      [ngModel]="startDate()"
+      (ngModelChange)="startDate.set($event)"
+      name="startDate"
+      [disabled]="disabled()"
+    />
+  </div>
+
+  <div class="event-form__field">
+    <label for="endDate">Fecha y hora fin</label>
+    <p-datepicker
+      inputId="endDate"
+      [showTime]="true"
+      [showSeconds]="true"
+      dateFormat="yy/mm/dd"
+      placeholder="yyyy/mm/dd HH:MM:SS"
+      [ngModel]="endDate()"
+      (ngModelChange)="endDate.set($event)"
+      name="endDate"
+      [disabled]="disabled()"
+    />
+  </div>
+
+  <div class="event-form__field">
+    <label for="ticketPrice">Precio de entrada</label>
+    <p-inputnumber
+      inputId="ticketPrice"
+      mode="currency"
+      currency="USD"
+      [min]="0"
+      placeholder="0.00"
+      [ngModel]="ticketPrice()"
+      (ngModelChange)="ticketPrice.set($event)"
+      name="ticketPrice"
+      [disabled]="disabled()"
+    />
+  </div>
+
+  <div class="event-form__field">
+    <label for="type">Tipo de evento</label>
+    <p-select
+      inputId="type"
+      [options]="typeOptions()"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Seleccione un tipo"
+      [ngModel]="type()"
+      (ngModelChange)="type.set($event)"
+      name="type"
+      [disabled]="disabled()"
+    />
+  </div>
+
+  <div class="event-form__field">
+    <label for="status">Estado</label>
+    <p-select
+      inputId="status"
+      [options]="statusOptions()"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Seleccione un estado"
+      [ngModel]="status()"
+      (ngModelChange)="status.set($event)"
+      name="status"
+      [disabled]="disabled()"
+    />
+  </div>
+
+  <div class="event-form__actions">
+    <p-button
+      type="submit"
+      label="Guardar"
+      icon="pi pi-save"
+      [disabled]="disabled() || isInvalid()"
+    />
+  </div>
+</form>

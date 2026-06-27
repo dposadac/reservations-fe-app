@@ -1,0 +1,7 @@
+<section class="event-create">
+  <app-page-header title="Crear evento" subtitle="Registre un nuevo evento" />
+
+  <app-notification [message]="alertMessage()" [type]="alertType()" (closed)="clearAlert()" />
+
+  <app-event-form [disabled]="saving()" (submitEvent)="onCreate($event)" />
+</section>

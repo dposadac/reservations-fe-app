@@ -1,0 +1,14 @@
+<form class="todo-form" (ngSubmit)="onSubmit()">
+  <input
+    pInputText
+    type="text"
+    name="title"
+    placeholder="¿Qué hay que hacer?"
+    [(ngModel)]="title"
+    [disabled]="disabled()" />
+  <p-button
+    type="submit"
+    label="Agregar"
+    icon="pi pi-plus"
+    [disabled]="disabled() || isInvalid()" />
+</form>

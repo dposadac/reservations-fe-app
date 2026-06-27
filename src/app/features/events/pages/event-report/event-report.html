@@ -1,0 +1,42 @@
+<section class="event-report">
+  <app-page-header title="Reporte evento" subtitle="Resumen de ventas y ocupación" />
+
+  <app-notification [message]="alertMessage()" [type]="alertType()" (closed)="clearAlert()" />
+
+  @if (report(); as data) {
+    <p class="event-report__title">Evento </p>
+
+    <p-table [value]="[data]" styleClass="p-datatable-sm" [tableStyle]="{ 'min-width': '40rem' }">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Total entradas vendidas</th>
+          <th>Total entradas disponibles</th>
+          <th>% ocupación</th>
+          <th>Total ingresos</th>
+          <th>Estado evento</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row>
+        <tr>
+          <td>{{ row.ticketsSold }}</td>
+          <td>{{ row.availableTickets }}</td>
+          <td>{{ row.occupancyPercentage }}%</td>
+          <td>{{ row.totalRevenue | number: '1.2-2' }}</td>
+          <td>{{ row.eventStatusName }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  } @else if (loading()) {
+    <p>Cargando reporte…</p>
+  }
+
+  <div class="event-report__actions">
+    <p-button
+      label="Volver a eventos"
+      icon="pi pi-arrow-left"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="goBack()"
+    />
+  </div>
+</section>

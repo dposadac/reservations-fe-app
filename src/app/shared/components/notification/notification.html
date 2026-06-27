@@ -1,0 +1,11 @@
+@if (message()) {
+  <div class="notification" [ngClass]="'notification--' + type()" role="alert">
+    <i class="notification__icon" [ngClass]="iconClass()"></i>
+    <span class="notification__message">{{ message() }}</span>
+    @if (dismissible()) {
+      <button type="button" class="notification__close" aria-label="Cerrar" (click)="onClose()">
+        <i class="pi pi-times"></i>
+      </button>
+    }
+  </div>
+}

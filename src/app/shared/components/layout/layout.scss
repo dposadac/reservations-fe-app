@@ -1,0 +1,106 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  &__topbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 56px;
+    flex-shrink: 0;
+    padding: 0 1rem;
+    background-color: #111827;
+    color: #f9fafb;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1.15rem;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #374151;
+    }
+  }
+
+  &__brand {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  &__sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background-color: #1f2937;
+    color: #f9fafb;
+    padding: 1rem;
+    overflow: hidden;
+    transition:
+      width 0.2s ease,
+      padding 0.2s ease;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 6px;
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: #374151;
+      color: #ffffff;
+    }
+
+    &--active {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    padding: 2rem;
+    background-color: #f3f4f6;
+    overflow-x: auto;
+  }
+
+  // Estado colapsado: el menú lateral se oculta por completo.
+  &--collapsed {
+    .layout__sidebar {
+      width: 0;
+      padding: 0;
+    }
+  }
+}

@@ -1,0 +1,153 @@
+<section class="event-list">
+  <app-page-header title="Eventos" subtitle="Consulte, filtre y gestione los eventos" />
+
+  <app-notification [message]="alertMessage()" [type]="alertType()" (closed)="clearAlert()" />
+
+  <!-- Filtros -->
+  <div class="event-list__filters">
+    <div class="event-list__filter">
+      <label for="filterType">Tipo de evento</label>
+      <p-select
+        inputId="filterType"
+        [options]="typeOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Todos"
+        [showClear]="true"
+        [ngModel]="filterType()"
+        (ngModelChange)="filterType.set($event)"
+      />
+    </div>
+
+    <div class="event-list__filter">
+      <label for="filterVenue">Venue</label>
+      <p-select
+        inputId="filterVenue"
+        [options]="venueOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Todos"
+        [showClear]="true"
+        [ngModel]="filterVenue()"
+        (ngModelChange)="filterVenue.set($event)"
+      />
+    </div>
+
+    <div class="event-list__filter">
+      <label for="filterStatus">Estado</label>
+      <p-select
+        inputId="filterStatus"
+        [options]="statusOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Todos"
+        [showClear]="true"
+        [ngModel]="filterStatus()"
+        (ngModelChange)="filterStatus.set($event)"
+      />
+    </div>
+
+    <div class="event-list__filter">
+      <label for="filterTitle">Título</label>
+      <input
+        id="filterTitle"
+        pInputText
+        type="text"
+        placeholder="Buscar por título"
+        [(ngModel)]="filterTitle"
+      />
+    </div>
+
+    <div class="event-list__filter">
+      <label for="filterRange">Rango de fecha</label>
+      <p-datepicker
+        inputId="filterRange"
+        selectionMode="range"
+        dateFormat="yy/mm/dd"
+        placeholder="yyyy/mm/dd - yyyy/mm/dd"
+        [readonlyInput]="true"
+        [ngModel]="filterDateRange()"
+        (ngModelChange)="filterDateRange.set($event)"
+      />
+    </div>
+
+    <div class="event-list__filter-actions">
+      <p-button
+        label="Limpiar campos"
+        severity="secondary"
+        [outlined]="true"
+        icon="pi pi-eraser"
+        (onClick)="clearFilters()"
+      />
+      <p-button label="Filtrar" icon="pi pi-filter" (onClick)="applyFilters()" />
+    </div>
+  </div>
+
+  <!-- Acción crear -->
+  <div class="event-list__toolbar">
+    <p-button label="Crear evento" icon="pi pi-plus" (onClick)="openCreateModal()" />
+  </div>
+
+  <!-- Tabla -->
+  <p-table
+    [value]="events()"
+    [loading]="loading()"
+    dataKey="id"
+    styleClass="p-datatable-sm"
+    [tableStyle]="{ 'min-width': '50rem' }"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Título</th>
+        <th>Venue</th>
+        <th>Tipo</th>
+        <th>Capacidad</th>
+        <th>Estado</th>
+        <th style="width: 14rem">Acciones</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-event>
+      <tr>
+        <td>{{ event.title }}</td>
+        <td>{{ event.venueName }}</td>
+        <td>{{ event.eventTypeName }}</td>
+        <td>{{ event.maximumCapacity }}</td>
+        <td><p-tag [value]="event.eventStatusName" /></td>
+        <td>
+          <div class="event-list__row-actions">
+            <p-button
+              label="Reservar"
+              size="small"
+              icon="pi pi-ticket"
+              (onClick)="goReservar(event)"
+            />
+            <p-button
+              label="Reporte"
+              size="small"
+              severity="secondary"
+              icon="pi pi-chart-bar"
+              (onClick)="goReporte(event)"
+            />
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6">No hay eventos para mostrar.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <!-- Modal crear evento -->
+  <p-dialog
+    header="Crear evento"
+    [visible]="showCreateModal()"
+    (visibleChange)="showCreateModal.set($event)"
+    [modal]="true"
+    [style]="{ width: '40rem' }"
+    [draggable]="false"
+  >
+    <app-event-form [disabled]="creating()" (submitEvent)="onCreateEvent($event)" />
+  </p-dialog>
+</section>

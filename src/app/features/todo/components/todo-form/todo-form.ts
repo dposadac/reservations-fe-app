@@ -16,36 +16,8 @@ import { isBlank } from '../../../../shared/utilities';
   selector: 'app-todo-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, ButtonModule, InputTextModule],
-  template: `
-    <form class="todo-form" (ngSubmit)="onSubmit()">
-      <input
-        pInputText
-        type="text"
-        name="title"
-        placeholder="¿Qué hay que hacer?"
-        [(ngModel)]="title"
-        [disabled]="disabled()"
-      />
-      <p-button
-        type="submit"
-        label="Agregar"
-        icon="pi pi-plus"
-        [disabled]="disabled() || isInvalid()"
-      />
-    </form>
-  `,
-  styles: [
-    `
-      .todo-form {
-        display: flex;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
-      }
-      .todo-form input {
-        flex: 1;
-      }
-    `,
-  ],
+  templateUrl: './todo-form.html',
+  styleUrl: './todo-form.scss',
 })
 export class TodoForm {
   /** Texto del nuevo TODO (modelo local del input). */

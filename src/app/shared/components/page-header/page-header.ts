@@ -9,30 +9,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 @Component({
   selector: 'app-page-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <header class="page-header">
-      <h1 class="page-header__title">{{ title() }}</h1>
-      @if (subtitle()) {
-        <p class="page-header__subtitle">{{ subtitle() }}</p>
-      }
-    </header>
-  `,
-  styles: [
-    `
-      .page-header {
-        margin-bottom: 1.5rem;
-      }
-      .page-header__title {
-        margin: 0;
-        font-size: 1.75rem;
-        font-weight: 600;
-      }
-      .page-header__subtitle {
-        margin: 0.25rem 0 0;
-        color: var(--p-text-muted-color, #6b7280);
-      }
-    `,
-  ],
+  templateUrl: './page-header.html',
+  styleUrl: './page-header.scss',
 })
 export class PageHeader {
   /** Título principal de la página. */

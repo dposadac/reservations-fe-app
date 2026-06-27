@@ -1,0 +1,38 @@
+<div class="layout" [class.layout--collapsed]="collapsed()">
+  <!-- Barra superior -->
+  <header class="layout__topbar">
+    <button
+      type="button"
+      class="layout__toggle"
+      aria-label="Mostrar u ocultar menú"
+      [attr.aria-expanded]="!collapsed()"
+      (click)="toggleMenu()"
+    >
+      <i class="pi pi-bars"></i>
+    </button>
+    <span class="layout__brand">Reservas de Eventos</span>
+  </header>
+
+  <div class="layout__body">
+    <!-- Menú lateral colapsable -->
+    <aside class="layout__sidebar">
+      <nav class="layout__nav">
+        @for (item of menu; track item.route) {
+          <a
+            class="layout__link"
+            [routerLink]="item.route"
+            routerLinkActive="layout__link--active"
+            [routerLinkActiveOptions]="{ exact: item.route === '/events' }"
+          >
+            <i [class]="item.icon"></i>
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      </nav>
+    </aside>
+
+    <main class="layout__content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

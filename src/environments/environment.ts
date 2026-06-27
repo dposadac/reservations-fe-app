@@ -10,5 +10,5 @@ export const environment = {
    * URL base del API (back). Se inyecta de forma transversal en el
    * `ApiService` para construir las peticiones del CRUD.
    */
-  apiUrl: 'https://jsonplaceholder.typicode.com',
+  apiUrl: 'http://localhost:5103',
 };

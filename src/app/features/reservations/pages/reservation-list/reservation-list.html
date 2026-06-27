@@ -1,0 +1,97 @@
+<section class="reservation-list">
+  <app-page-header title="Reservas" subtitle="Gestione el pago y la cancelación de reservas" />
+
+  <app-notification [message]="alertMessage()" [type]="alertType()" (closed)="clearAlert()" />
+
+  <!-- Filtro por estado de reserva (combo dinámico del maestro) -->
+  <div class="reservation-list__filters">
+    <div class="reservation-list__filter">
+      <label for="filterStatus">Estado</label>
+      <p-select
+        inputId="filterStatus"
+        [options]="statusOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Todos"
+        [showClear]="true"
+        [ngModel]="filterStatus()"
+        (ngModelChange)="onStatusChange($event)"
+      />
+    </div>
+  </div>
+
+  <p-menu #actionsMenu [model]="actionItems" [popup]="true" appendTo="body" />
+
+  <p-table
+    [value]="reservations()"
+    [loading]="loading()"
+    dataKey="id"
+    styleClass="p-datatable-sm"
+    [tableStyle]="{ 'min-width': '50rem' }"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Evento</th>
+        <th>Comprador</th>
+        <th>Email Comprador</th>
+        <th>Cantidad</th>
+        <th>Codigo</th>
+        <th>Ciudad</th>
+        <th>Estado</th>
+        <th style="width: 10rem">Acciones</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-reservation>
+      <tr>
+        <td>{{ reservation.eventTitle }}</td>
+        <td>{{ reservation.purchaserName }}</td>
+        <td>{{ reservation.purchaserEmail }}</td>
+        <td>{{ reservation.quantity }}</td>
+        <td>{{ reservation.code }}</td>
+        <td>{{ reservation.city  }}</td>
+        <td><p-tag [value]="reservation.reservationStatusName" /></td>
+        <td>
+          <p-button
+            label="Acciones"
+            icon="pi pi-chevron-down"
+            iconPos="right"
+            size="small"
+            (onClick)="openActions($event, reservation, actionsMenu)"
+          />
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6">No hay reservas para mostrar.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <!-- Modal de confirmación -->
+  <p-dialog
+    header="Confirmación"
+    [visible]="showConfirmDialog()"
+    (visibleChange)="showConfirmDialog.set($event)"
+    [modal]="true"
+    [style]="{ width: '28rem' }"
+    [draggable]="false"
+  >
+    <p class="reservation-list__confirm-text">{{ confirmMessage() }}</p>
+    <ng-template pTemplate="footer">
+      <p-button
+        label="Cancelar"
+        severity="secondary"
+        [outlined]="true"
+        [disabled]="processing()"
+        (onClick)="closeConfirm()"
+      />
+      <p-button
+        label="Confirmar"
+        icon="pi pi-check"
+        [disabled]="processing()"
+        (onClick)="executeAction()"
+      />
+    </ng-template>
+  </p-dialog>
+</section>
